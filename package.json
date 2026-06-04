@@ -1,0 +1,48 @@
+{
+  "name": "meihua-ts-lib",
+  "version": "0.1.0",
+  "description": "梅花易数排盘 TypeScript 库，支持传统时间起卦、数值化起卦、本互变与体用五行关系。",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "author": "coaixy",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "bun test",
+    "test:coverage": "bun test --coverage",
+    "test:dist": "node test/smoke-esm.mjs && node test/smoke-cjs.cjs",
+    "typecheck": "tsc --noEmit",
+    "prepack": "bun run typecheck && bun test && bun run build && bun run test:dist"
+  },
+  "keywords": [
+    "梅花易数",
+    "meihua",
+    "yijing",
+    "iching",
+    "排盘",
+    "起卦"
+  ],
+  "dependencies": {
+    "tyme4ts": "^1.5.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.3",
+    "tsup": "^8.5.0",
+    "typescript": "^5.7.3"
+  }
+}
